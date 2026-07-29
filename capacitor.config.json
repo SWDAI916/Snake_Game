@@ -1,0 +1,8 @@
+{
+  "appId": "com.workbuddy.snake",
+  "appName": "贪吃蛇大冒险",
+  "webDir": "src",
+  "android": {
+    "allowMixedContent": true
+  }
+}

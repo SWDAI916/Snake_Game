@@ -1,0 +1,13 @@
+# 依赖与构建产物（不上传）
+node_modules/
+dist/
+
+# 安卓构建缓存（可重建）
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db

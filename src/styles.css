@@ -1,0 +1,453 @@
+@font-face {
+  font-family: 'ZCOOL KuaiLe';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ZCOOLKuaiLe.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'ZCOOL KuaiLe', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a8a0 50%, #3a8b9e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* 小屏内容可能超高，允许竖向滚动 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #333;
+}
+
+/* 背景装饰云朵 */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
+body::before {
+  width: 200px;
+  height: 200px;
+  top: 50px;
+  left: -50px;
+  animation: floatCloud 20s ease-in-out infinite;
+}
+
+body::after {
+  width: 150px;
+  height: 150px;
+  bottom: 80px;
+  right: -30px;
+  animation: floatCloud 15s ease-in-out infinite reverse;
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -20px); }
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* ===== 顶部信息栏 ===== */
+#top-bar {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 684px;
+  justify-content: center;
+}
+
+.info-card {
+  background: linear-gradient(145deg, #fff, #fff5e6);
+  border: 4px solid #e8a87c;
+  border-radius: 20px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 0 #c97b50, 0 8px 15px rgba(0,0,0,0.2);
+  min-width: 160px;
+  transition: transform 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+}
+
+.level-card {
+  background: linear-gradient(145deg, #fff, #fff0d4);
+  border-color: #f5b041;
+  box-shadow: 0 6px 0 #d49126, 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.info-icon {
+  font-size: 28px;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #888;
+  line-height: 1;
+}
+
+.info-value {
+  font-size: 28px;
+  color: #e8743b;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.level-card .info-value {
+  color: #e6a817;
+}
+
+/* ===== 画布区域 ===== */
+#canvas-wrapper {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  border: 6px solid #8b6f47;
+  background: #7ec850;
+  /* 画布随屏幕宽度缩放：最大 684px，小屏占满并留出边距 */
+  width: min(684px, calc(100vw - 32px));
+}
+
+#game-canvas {
+  display: block;
+  border-radius: 18px;
+  /* 内部分辨率保持 684x684，仅显示尺寸随容器等比缩放 */
+  width: 100%;
+  height: auto;
+  /* 触屏滑动时不要让浏览器接管成滚动/缩放 */
+  touch-action: none;
+}
+
+/* ===== 覆盖层界面 ===== */
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 60, 30, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.3s;
+  z-index: 10;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.screen-content {
+  text-align: center;
+  padding: 40px;
+  animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.game-title {
+  font-size: 52px;
+  color: #ffe66d;
+  text-shadow: 3px 3px 0 #d4a017, 6px 6px 0 rgba(0,0,0,0.2);
+  margin-bottom: 8px;
+}
+
+.title-snake {
+  display: inline-block;
+  animation: wiggle 1.5s ease-in-out infinite;
+}
+
+.title-snake:last-child {
+  animation-delay: 0.5s;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.game-subtitle {
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+.pause-title {
+  font-size: 42px;
+  color: #ffe66d;
+  text-shadow: 3px 3px 0 #d4a017;
+  margin-bottom: 24px;
+}
+
+.gameover-title {
+  font-size: 44px;
+  color: #ff6b6b;
+  text-shadow: 3px 3px 0 #c0392b, 6px 6px 0 rgba(0,0,0,0.2);
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  background: rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 16px 28px;
+  margin-bottom: 16px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  color: #fff;
+  padding: 6px 0;
+  min-width: 300px;
+}
+
+.stat-value {
+  color: #ffe66d;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.new-record {
+  font-size: 28px;
+  color: #ffe66d;
+  margin-bottom: 16px;
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+.new-record.hidden {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ===== 卡通按钮 ===== */
+.cartoon-btn {
+  font-family: inherit;
+  font-size: 26px;
+  color: #fff;
+  background: linear-gradient(145deg, #ff8c42, #e8743b);
+  border: 4px solid #c75c2e;
+  border-radius: 20px;
+  padding: 14px 48px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #a04820, 0 8px 15px rgba(0,0,0,0.25);
+  transition: all 0.15s;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+  letter-spacing: 2px;
+}
+
+.cartoon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #a04820, 0 12px 20px rgba(0,0,0,0.3);
+}
+
+.cartoon-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #a04820, 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.instructions {
+  margin-top: 28px;
+  color: rgba(255,255,255,0.85);
+  font-size: 18px;
+  line-height: 2;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+
+/* ===== 关卡升级提示 ===== */
+.level-up-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, #ffe66d, #ffc93c);
+  border: 5px solid #e6a817;
+  border-radius: 24px;
+  padding: 20px 50px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  z-index: 20;
+  animation: levelUpPop 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.level-up-toast.hidden {
+  display: none;
+}
+
+.level-up-text {
+  font-size: 36px;
+  color: #8b5e00;
+  text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+}
+
+@keyframes levelUpPop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+  40% { transform: translate(-50%, -50%) scale(1); }
+  80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+}
+
+/* ===== 底部栏 ===== */
+#bottom-bar {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* ===== 触屏暂停按钮 ===== */
+#pause-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5; /* 低于覆盖层(z-index:10)，覆盖层弹出时自然被遮住 */
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.35);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: none; /* 默认隐藏，仅触屏设备显示 */
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* 触屏设备才显示暂停按钮 */
+body.touch-device #pause-btn {
+  display: flex;
+}
+
+/* ===== 小屏适配（手机竖屏） ===== */
+@media (max-width: 520px) {
+  body {
+    /* 内容超高时从顶部开始排，避免顶部被裁切 */
+    align-items: flex-start;
+  }
+
+  #game-container {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  #top-bar {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .info-card {
+    min-width: 0;
+    flex: 1;
+    padding: 6px 10px;
+    border-width: 3px;
+    border-radius: 14px;
+    gap: 6px;
+    box-shadow: 0 4px 0 #c97b50, 0 6px 10px rgba(0,0,0,0.2);
+  }
+
+  .info-icon {
+    font-size: 20px;
+  }
+
+  .info-label {
+    font-size: 11px;
+  }
+
+  .info-value {
+    font-size: 20px;
+  }
+
+  #canvas-wrapper {
+    border-width: 4px;
+    border-radius: 18px;
+    width: calc(100vw - 20px);
+  }
+
+  .game-title {
+    font-size: 36px;
+  }
+
+  .game-subtitle {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .cartoon-btn {
+    font-size: 20px;
+    padding: 12px 36px;
+  }
+
+  .pause-title {
+    font-size: 32px;
+  }
+
+  .gameover-title {
+    font-size: 32px;
+  }
+
+  .stat-row {
+    font-size: 17px;
+    min-width: 220px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .instructions {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  .screen-content {
+    padding: 20px;
+  }
+
+  .new-record {
+    font-size: 22px;
+  }
+
+  #bottom-bar {
+    font-size: 12px;
+  }
+}

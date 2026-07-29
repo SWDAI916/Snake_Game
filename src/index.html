@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>贪吃蛇大冒险</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- 顶部信息栏 -->
+    <div id="top-bar">
+      <div class="info-card">
+        <span class="info-icon">🏆</span>
+        <div class="info-text">
+          <span class="info-label">最高分</span>
+          <span class="info-value" id="high-score">0</span>
+        </div>
+      </div>
+      <div class="info-card level-card">
+        <span class="info-icon">⭐</span>
+        <div class="info-text">
+          <span class="info-label">关卡</span>
+          <span class="info-value" id="level">1</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="info-icon">🍎</span>
+        <div class="info-text">
+          <span class="info-label">分数</span>
+          <span class="info-value" id="score">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 游戏画布 -->
+    <div id="canvas-wrapper">
+      <canvas id="game-canvas" width="684" height="684"></canvas>
+
+      <!-- 触屏暂停按钮（仅触屏设备显示，覆盖层弹出时会被遮住） -->
+      <button id="pause-btn" aria-label="暂停">⏸️</button>
+
+      <!-- 开始界面 -->
+      <div id="menu-screen" class="overlay-screen">
+        <div class="screen-content">
+          <h1 class="game-title">
+            <span class="title-snake">🐍</span>
+            贪吃蛇
+            <span class="title-snake">🐍</span>
+          </h1>
+          <p class="game-subtitle">大冒险 · 无限关卡</p>
+          <div class="menu-buttons">
+            <button id="start-btn" class="cartoon-btn">开始游戏</button>
+          </div>
+          <div class="instructions">
+            <p>🕹️ 方向键 / WASD 控制方向</p>
+            <p>⏸️ 空格键 暂停游戏</p>
+            <p>🍎 吃苹果得分 · ⭐ 金星加分</p>
+            <p>🪨 小心障碍物！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 暂停界面 -->
+      <div id="pause-screen" class="overlay-screen hidden">
+        <div class="screen-content">
+          <h2 class="pause-title">⏸️ 暂停中</h2>
+          <button id="resume-btn" class="cartoon-btn">继续游戏</button>
+        </div>
+      </div>
+
+      <!-- 游戏结束界面 -->
+      <div id="gameover-screen" class="overlay-screen hidden">
+        <div class="screen-content">
+          <h2 class="gameover-title">游戏结束</h2>
+          <div class="final-stats">
+            <div class="stat-row">
+              <span>📊 最终分数</span>
+              <span class="stat-value" id="final-score">0</span>
+            </div>
+            <div class="stat-row">
+              <span>🎯 到达关卡</span>
+              <span class="stat-value" id="final-level">1</span>
+            </div>
+            <div class="stat-row">
+              <span>🏆 最高纪录</span>
+              <span class="stat-value" id="final-high-score">0</span>
+            </div>
+          </div>
+          <div id="new-record-badge" class="new-record hidden">🎉 新纪录！</div>
+          <button id="restart-btn" class="cartoon-btn">再来一局</button>
+        </div>
+      </div>
+
+      <!-- 关卡升级提示 -->
+      <div id="level-up-toast" class="level-up-toast hidden">
+        <span class="level-up-text">关卡 <span id="level-up-num">2</span>！</span>
+      </div>
+
+      <!-- 错误提示（调试用，正常情况下隐藏） -->
+      <div id="error-overlay" class="overlay-screen hidden">
+        <div class="screen-content">
+          <h2 class="gameover-title">⚠️ 游戏出错</h2>
+          <p style="color:#fff; font-size:18px; margin-bottom:12px;">请把下面的错误信息反馈给开发者：</p>
+          <pre id="error-message" style="background:rgba(0,0,0,0.4); color:#ff6b6b; padding:16px; border-radius:12px; max-width:600px; text-align:left; font-size:14px; word-break:break-all;"></pre>
+          <button id="error-restart-btn" class="cartoon-btn" style="margin-top:20px;">重启游戏</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部提示 -->
+    <div id="bottom-bar">
+      <span>方向键移动 · 空格暂停</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
