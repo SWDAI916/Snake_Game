@@ -303,7 +303,7 @@ body::after {
   padding: 20px 50px;
   box-shadow: 0 8px 30px rgba(0,0,0,0.4);
   z-index: 20;
-  animation: levelUpPop 1.5s ease-out forwards;
+  animation: levelUpPop 0.9s ease-out forwards;
   pointer-events: none;
 }
 

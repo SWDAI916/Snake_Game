@@ -701,7 +701,7 @@ function showLevelUpToast(lvl) {
   ui.levelUpToast.style.animation = '';
   setTimeout(() => {
     ui.levelUpToast.classList.add('hidden');
-  }, 1500);
+  }, 900);
 }
 
 function moveSnake() {
