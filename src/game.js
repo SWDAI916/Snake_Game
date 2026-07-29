@@ -1010,23 +1010,23 @@ if (isTouchDevice) {
   document.body.classList.add('touch-device');
 }
 
-const canvasWrapper = document.getElementById('canvas-wrapper');
 let touchStartX = 0;
 let touchStartY = 0;
 let touchActive = false;
 const SWIPE_THRESHOLD = 24; // 滑动判定阈值(px)，超过才算一次有效转向
 
-canvasWrapper.addEventListener('touchstart', (e) => {
+// 全屏监听：手机是长条屏，画布只占一部分，用户可能在任意位置滑动
+document.addEventListener('touchstart', (e) => {
   const t = e.changedTouches[0];
   touchStartX = t.clientX;
   touchStartY = t.clientY;
   touchActive = true;
 }, { passive: true });
 
-canvasWrapper.addEventListener('touchmove', (e) => {
+document.addEventListener('touchmove', (e) => {
   if (!touchActive) return;
-  e.preventDefault(); // 阻止页面跟着手指滚动
-  if (gameState !== 'PLAYING') return;
+  if (gameState !== 'PLAYING') return; // 非游戏中不拦截，保留正常点击/滚动
+  e.preventDefault(); // 游戏中阻止页面滚动 / 下拉刷新
 
   const t = e.changedTouches[0];
   const dx = t.clientX - touchStartX;
@@ -1050,8 +1050,8 @@ canvasWrapper.addEventListener('touchmove', (e) => {
   touchStartY = t.clientY;
 }, { passive: false });
 
-canvasWrapper.addEventListener('touchend', () => { touchActive = false; });
-canvasWrapper.addEventListener('touchcancel', () => { touchActive = false; });
+document.addEventListener('touchend', () => { touchActive = false; });
+document.addEventListener('touchcancel', () => { touchActive = false; });
 
 // 触屏暂停按钮：点击在 暂停/继续 间切换
 const pauseBtn = document.getElementById('pause-btn');

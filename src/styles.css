@@ -359,14 +359,11 @@ body.touch-device #pause-btn {
 
 /* ===== 小屏适配（手机竖屏） ===== */
 @media (max-width: 520px) {
-  body {
-    /* 内容超高时从顶部开始排，避免顶部被裁切 */
-    align-items: flex-start;
-  }
-
   #game-container {
     gap: 8px;
     padding: 10px;
+    /* 正方形画布在长条屏上高度不足一屏，整体垂直居中让上下留白均匀 */
+    margin: auto 0;
   }
 
   #top-bar {
