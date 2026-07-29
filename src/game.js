@@ -5,15 +5,15 @@
 
 // ---- 游戏配置 ----
 const CONFIG = {
-  GRID_SIZE: 18,           // 网格数量 (18x18)
-  CELL_SIZE: 38,           // 每格像素大小
-  CANVAS_SIZE: 684,        // 画布总尺寸 = 18 * 38
-  INITIAL_SPEED: 220,      // 初始移动间隔(ms) — 调慢起步
+  GRID_SIZE: 17,           // 网格数量 (17x17)
+  CELL_SIZE: 40,           // 每格像素大小
+  CANVAS_SIZE: 680,        // 画布总尺寸 = 17 * 40
+  INITIAL_SPEED: 300,      // 初始移动间隔(ms) — 调慢起步
   MIN_SPEED: 55,           // 最快移动间隔
   SPEED_DECREASE: 7,       // 每关减少的间隔
   FOODS_PER_LEVEL: 5,      // 每关需要吃的食物数
-  OBSTACLE_LEVEL_INTERVAL: 2, // 每隔几关加障碍物
-  OBSTACLES_PER_INTERVAL: 2,  // 每次加几个障碍物
+  OBSTACLE_START_LEVEL: 2,  // 从第几关开始加障碍物
+  OBSTACLES_PER_LEVEL: 2,   // 每升一关加几个障碍物
   SPECIAL_FOOD_LEVEL: 3,   // 从第几关开始出现金星
   SPECIAL_FOOD_CHANCE: 0.35, // 吃普通食物后金星出现概率
   SPECIAL_FOOD_DURATION: 7000, // 金星存在时间(ms)
@@ -681,9 +681,9 @@ function checkLevelUp() {
     level = newLevel;
     speed = Math.max(CONFIG.MIN_SPEED, CONFIG.INITIAL_SPEED - (level - 1) * CONFIG.SPEED_DECREASE);
 
-    // 添加障碍物
-    if (level % CONFIG.OBSTACLE_LEVEL_INTERVAL === 0) {
-      addObstacles(CONFIG.OBSTACLES_PER_INTERVAL);
+    // 添加障碍物：第 2 关起，每升一关加 2 个
+    if (level >= CONFIG.OBSTACLE_START_LEVEL) {
+      addObstacles(CONFIG.OBSTACLES_PER_LEVEL);
     }
 
     soundLevelUp();

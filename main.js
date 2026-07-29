@@ -6,9 +6,9 @@ let mainWindow;
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 820,
-    height: 880,
+    height: 860,
     minWidth: 820,
-    minHeight: 880,
+    minHeight: 860,
     resizable: false,
     title: '贪吃蛇大冒险',
     icon: path.join(__dirname, 'assets', 'icon.png'),
